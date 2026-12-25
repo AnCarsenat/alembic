@@ -75,14 +75,26 @@ jobs:
         env:
           MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
         run: |
+          # An annotated tag's message is the changelog; a plain tag falls back to its commit message.
+          git fetch --force origin "refs/tags/$VERSION_NUMBER:refs/tags/$VERSION_NUMBER"
+          changelog=$(git for-each-ref "refs/tags/$VERSION_NUMBER" --format='%(contents)' | sed '/^Co-Authored-By:/Id')
+          curl -fsS "https://api.modrinth.com/v2/project/$PROJECT_ID/version" \
+            -A "AnCarsenat/alembic (github actions)" \
+            -H "Authorization: $MODRINTH_TOKEN" -o build/existing.json
+          echo "Already on Modrinth: $(jq -c 'map(.version_number)' build/existing.json)"
+
           # upload <version_number> <loaders json> <file> <content type>
           upload() {
+            if jq -e --arg v "$1" 'any(.[]; .version_number == $v)' build/existing.json > /dev/null; then
+              echo "::warning::$1 is already on Modrinth, skipped"
+              return
+            fi
             jq -n \
               --arg project_id "$PROJECT_ID" \
               --arg name "$VERSION_NUMBER" \
               --arg version "$1" \
               --argjson loaders "$2" \
-              --arg changelog "$(git log -1 --pretty=%B | sed '/^Co-Authored-By:/Id')" \
+              --arg changelog "$changelog" \
               --slurpfile game_versions build/game_versions.json \
               '{
                 project_id: $project_id,
@@ -93,6 +105,7 @@ jobs:
                 game_versions: $game_versions[0],
                 version_type: "release",
                 loaders: $loaders,
+                environment: "server_only",
                 featured: true,
                 file_parts: ["file"],
                 primary_file: "file"
@@ -103,5 +116,6 @@ jobs:
               -F "data=<build/version.json;type=application/json" \
               -F "file=@$3;type=$4"
           }
-          upload "$VERSION_NUMBER" '["datapack"]' build/alembic.zip application/zip
+          # The mod goes first, so Modrinth takes the environment from it
           upload "$VERSION_NUMBER+mod" '["fabric","forge","neoforge","quilt"]' "build/alembic-$VERSION_NUMBER.jar" application/java-archive
+          upload "$VERSION_NUMBER" '["datapack"]' build/alembic.zip application/zip

@@ -119,11 +119,11 @@ python3 tools/build.py build/vanilla/mcmeta-26.4-data
 ```
 
 To release, commit the rebuilt `datapack/` and push a version tag. GitHub Actions uploads the zip and
-the mod jar to Modrinth, with the last commit message as the changelog. It needs a `MODRINTH_TOKEN`
+the mod jar to Modrinth, with the tag message as the changelog. It needs a `MODRINTH_TOKEN`
 repository secret.
 
 ```bash
-git tag 1.0.0 && git push origin 1.0.0
+git tag -a 1.0.0 -m "What changed" && git push origin 1.0.0
 ```
 
 </details>
