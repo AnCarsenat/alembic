@@ -1,0 +1,26 @@
+# Rebuilds the list notes draw from. Run after any recipe change.
+data modify storage alembic:recipes hints set from storage alembic:recipes entries
+data modify storage alembic:tmp hint set value {name:"Awkward Potion",pre:"Water bottle"}
+data modify storage alembic:tmp hint merge from storage alembic:recipes base
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:tmp hint set value {pre:"Any finished potion"}
+data modify storage alembic:tmp hint merge from storage alembic:recipes modifier_entries[0]
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:tmp hint set value {pre:"Any finished potion"}
+data modify storage alembic:tmp hint merge from storage alembic:recipes modifier_entries[1]
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:tmp hint set value {pre:"Any finished potion"}
+data modify storage alembic:tmp hint merge from storage alembic:recipes modifier_entries[2]
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:tmp hint set value {pre:"Any finished potion"}
+data modify storage alembic:tmp hint merge from storage alembic:recipes modifier_entries[3]
+data modify storage alembic:recipes hints append from storage alembic:tmp hint
+data modify storage alembic:recipes hints append from storage alembic:tmp hint

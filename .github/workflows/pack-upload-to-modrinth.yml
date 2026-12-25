@@ -1,0 +1,107 @@
+name: Pack and Upload to Modrinth
+
+# Release by pushing a version tag: git tag 1.0.0 && git push origin 1.0.0
+on:
+  push:
+    tags:
+      - '*.*.*'
+
+jobs:
+  build-and-upload:
+    runs-on: ubuntu-latest
+
+    env:
+      PROJECT_SLUG: alembic-ancar # Alembic on Modrinth
+      MIN_GAME_VERSION: '26.4'
+      MAX_GAME_VERSION: '26.4.1' # Keep in sync with max_format in datapack/pack.mcmeta
+      VERSION_NUMBER: ${{ github.ref_name }}
+
+    steps:
+      # The API wants the project ID, not the slug. The token is needed while the project is not public.
+      - name: Resolve project ID
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          [ -n "$MODRINTH_TOKEN" ] || { echo '::error::Add the MODRINTH_TOKEN repository secret'; exit 1; }
+          id=$(curl -fsS "https://api.modrinth.com/v2/project/$PROJECT_SLUG" \
+            -A "AnCarsenat/alembic (github actions)" \
+            -H "Authorization: $MODRINTH_TOKEN" | jq -er .id) \
+            || { echo "::error::Cannot read $PROJECT_SLUG: the token needs the 'Read projects' and 'Create versions' scopes"; exit 1; }
+          echo "PROJECT_ID=$id" >> "$GITHUB_ENV"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Zip the contents of datapack/ so pack.mcmeta sits at the zip root
+      - name: Compress datapack
+        run: |
+          mkdir -p build
+          cd datapack
+          zip -r ../build/alembic.zip .
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      # Same datapack plus Fabric/Quilt/Forge/NeoForge metadata, so it loads from the mods folder
+      - name: Build mod jar
+        run: |
+          mkdir -p build/jar build/classes
+          cp -r datapack/. build/jar/
+          cp -r mod/fabric.mod.json mod/quilt.mod.json mod/META-INF build/jar/
+          sed -i "s/@VERSION@/$VERSION_NUMBER/g; s/@PROJECT_ID@/$PROJECT_ID/g" build/jar/fabric.mod.json build/jar/quilt.mod.json build/jar/META-INF/*.toml
+          javac --release 8 -d build/classes mod/stubs/net/minecraftforge/fml/common/Mod.java mod/src/alembic/Alembic.java
+          mkdir -p build/jar/alembic
+          cp build/classes/alembic/Alembic.class build/jar/alembic/
+          cd build/jar
+          zip -r "../alembic-$VERSION_NUMBER.jar" .
+
+      # Every Modrinth release version from MIN_GAME_VERSION up to MAX_GAME_VERSION (or the newest release if it is not out yet)
+      - name: Resolve game versions
+        run: |
+          curl -fsS -A "AnCarsenat/alembic (github actions)" https://api.modrinth.com/v2/tag/game_version -o game_versions.json
+          python3 - <<'EOF'
+          import json, os
+          releases = [v["version"] for v in json.load(open("game_versions.json")) if v["version_type"] == "release"]  # newest first
+          newest = releases.index(os.environ["MAX_GAME_VERSION"]) if os.environ["MAX_GAME_VERSION"] in releases else 0
+          oldest = releases.index(os.environ["MIN_GAME_VERSION"])
+          json.dump(releases[newest:oldest + 1], open("build/game_versions.json", "w"))
+          EOF
+          cat build/game_versions.json
+
+      - name: Upload to Modrinth
+        env:
+          MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+        run: |
+          # upload <version_number> <loaders json> <file> <content type>
+          upload() {
+            jq -n \
+              --arg project_id "$PROJECT_ID" \
+              --arg name "$VERSION_NUMBER" \
+              --arg version "$1" \
+              --argjson loaders "$2" \
+              --arg changelog "$(git log -1 --pretty=%B | sed '/^Co-Authored-By:/Id')" \
+              --slurpfile game_versions build/game_versions.json \
+              '{
+                project_id: $project_id,
+                name: $name,
+                version_number: $version,
+                changelog: $changelog,
+                dependencies: [],
+                game_versions: $game_versions[0],
+                version_type: "release",
+                loaders: $loaders,
+                featured: true,
+                file_parts: ["file"],
+                primary_file: "file"
+              }' > build/version.json
+            curl -fsS -X POST https://api.modrinth.com/v2/version \
+              -A "AnCarsenat/alembic (github actions)" \
+              -H "Authorization: $MODRINTH_TOKEN" \
+              -F "data=<build/version.json;type=application/json" \
+              -F "file=@$3;type=$4"
+          }
+          upload "$VERSION_NUMBER" '["datapack"]' build/alembic.zip application/zip
+          upload "$VERSION_NUMBER+mod" '["fabric","forge","neoforge","quilt"]' "build/alembic-$VERSION_NUMBER.jar" application/java-archive

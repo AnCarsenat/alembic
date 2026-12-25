@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:lingering_potion",
+    "potion_contents": {
+      "potions": "minecraft:invisibility"
+    }
+  },
+  "reagent": {
+    "item": "minecraft:copper_ingot"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:custom_data": {
+        "alembic": {
+          "type": "brew",
+          "ing": "copper_ingot",
+          "of": "modifier",
+          "item": "lingering_potion",
+          "potion": "invisibility"
+        }
+      },
+      "minecraft:custom_name": {
+        "text": "Unknown Brew",
+        "italic": false
+      },
+      "minecraft:potion_contents": {
+        "custom_color": 8355711
+      }
+    }
+  }
+}

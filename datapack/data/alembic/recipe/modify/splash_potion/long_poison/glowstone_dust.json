@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:splash_potion",
+    "potion_contents": {
+      "potions": "minecraft:long_poison"
+    }
+  },
+  "reagent": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:custom_data": {
+        "alembic": {
+          "type": "brew",
+          "ing": "glowstone_dust",
+          "of": "modifier",
+          "item": "splash_potion",
+          "potion": "long_poison"
+        }
+      },
+      "minecraft:custom_name": {
+        "text": "Unknown Brew",
+        "italic": false
+      },
+      "minecraft:potion_contents": {
+        "custom_color": 8355711
+      }
+    }
+  }
+}

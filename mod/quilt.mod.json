@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "quilt_loader": {
+    "group": "com.modrinth",
+    "id": "mr_alembic",
+    "version": "@VERSION@",
+    "metadata": {
+      "name": "Alembic",
+      "description": "Every world has its own potion recipes to discover. Datapack packaged as a mod.",
+      "contributors": { "Ancar": "Owner" },
+      "contact": {
+        "homepage": "https://modrinth.com/datapack/alembic-ancar",
+        "sources": "https://github.com/AnCarsenat/alembic",
+        "issues": "https://github.com/AnCarsenat/alembic/issues"
+      },
+      "icon": "pack.png"
+    },
+    "intermediate_mappings": "net.fabricmc:intermediary",
+    "depends": [
+      { "id": "quilt_resource_loader", "versions": "*", "unless": "fabric-resource-loader-v0" }
+    ]
+  }
+}

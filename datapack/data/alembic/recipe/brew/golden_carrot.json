@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:potion",
+    "potion_contents": {
+      "potions": "minecraft:awkward"
+    }
+  },
+  "reagent": {
+    "item": "minecraft:golden_carrot"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:custom_data": {
+        "alembic": {
+          "type": "brew",
+          "ing": "golden_carrot",
+          "of": "potion"
+        }
+      },
+      "minecraft:custom_name": {
+        "text": "Unknown Brew",
+        "italic": false
+      },
+      "minecraft:potion_contents": {
+        "custom_color": 8355711
+      }
+    }
+  }
+}

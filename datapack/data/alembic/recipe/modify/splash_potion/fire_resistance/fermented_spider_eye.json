@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:splash_potion",
+    "potion_contents": {
+      "potions": "minecraft:fire_resistance"
+    }
+  },
+  "reagent": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:custom_data": {
+        "alembic": {
+          "type": "brew",
+          "ing": "fermented_spider_eye",
+          "of": "modifier",
+          "item": "splash_potion",
+          "potion": "fire_resistance"
+        }
+      },
+      "minecraft:custom_name": {
+        "text": "Unknown Brew",
+        "italic": false
+      },
+      "minecraft:potion_contents": {
+        "custom_color": 8355711
+      }
+    }
+  }
+}

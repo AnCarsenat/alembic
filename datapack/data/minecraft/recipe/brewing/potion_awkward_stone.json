@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:barrier"
+  },
+  "reagent": {
+    "item": "minecraft:barrier"
+  },
+  "output": {
+    "id": "minecraft:barrier"
+  }
+}

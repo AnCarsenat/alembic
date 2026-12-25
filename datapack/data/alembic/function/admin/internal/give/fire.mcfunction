@@ -1,0 +1,1 @@
+give @s minecraft:splash_potion[potion_contents={custom_color:16733440},custom_name={text:"Bottled Fire",italic:false},lore=[{text:"Bursts into flames on impact",color:"gray",italic:false}],custom_data={alembic:{type:"fire"}}]

@@ -1,0 +1,13 @@
+{
+  "pack": {
+    "description": "Alembic: every world brews differently",
+    "min_format": [
+      129,
+      0
+    ],
+    "max_format": [
+      129,
+      0
+    ]
+  }
+}

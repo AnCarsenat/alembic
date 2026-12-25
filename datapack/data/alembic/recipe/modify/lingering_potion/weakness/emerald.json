@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:brewing",
+  "input": {
+    "item": "minecraft:lingering_potion",
+    "potion_contents": {
+      "potions": "minecraft:weakness"
+    }
+  },
+  "reagent": {
+    "item": "minecraft:emerald"
+  },
+  "output": {
+    "id": "minecraft:potion",
+    "components": {
+      "minecraft:custom_data": {
+        "alembic": {
+          "type": "brew",
+          "ing": "emerald",
+          "of": "modifier",
+          "item": "lingering_potion",
+          "potion": "weakness"
+        }
+      },
+      "minecraft:custom_name": {
+        "text": "Unknown Brew",
+        "italic": false
+      },
+      "minecraft:potion_contents": {
+        "custom_color": 8355711
+      }
+    }
+  }
+}

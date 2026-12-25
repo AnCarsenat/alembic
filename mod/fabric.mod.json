@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "mr_alembic",
+  "version": "@VERSION@",
+  "name": "Alembic",
+  "description": "Every world has its own potion recipes to discover. Datapack packaged as a mod.",
+  "authors": ["Ancar"],
+  "contact": {
+    "homepage": "https://modrinth.com/datapack/alembic-ancar",
+    "sources": "https://github.com/AnCarsenat/alembic",
+    "issues": "https://github.com/AnCarsenat/alembic/issues"
+  },
+  "license": "GPL-3.0-or-later",
+  "icon": "pack.png",
+  "environment": "*",
+  "depends": {
+    "fabric-resource-loader-v0": "*"
+  }
+}

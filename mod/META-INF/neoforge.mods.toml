@@ -1,0 +1,15 @@
+modLoader = 'javafml'
+loaderVersion = '[1,)'
+license = 'GPL-3.0-or-later'
+showAsResourcePack = false
+issueTrackerURL = 'https://github.com/AnCarsenat/alembic/issues'
+
+[[mods]]
+modId = 'mr_alembic'
+version = '@VERSION@'
+displayName = "Alembic"
+description = 'Every world has its own potion recipes to discover. Datapack packaged as a mod.'
+logoFile = 'pack.png'
+authors = 'Ancar'
+displayURL = 'https://modrinth.com/datapack/alembic-ancar'
+updateJSONURL = 'https://api.modrinth.com/updates/@PROJECT_ID@/forge_updates.json?neoforge=only'

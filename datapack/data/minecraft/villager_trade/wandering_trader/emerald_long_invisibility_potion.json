@@ -1,0 +1,24 @@
+{
+  "given_item_modifier": {
+    "type": "minecraft:set_potion",
+    "id": "minecraft:long_invisibility"
+  },
+  "gives": {
+    "id": "minecraft:potion"
+  },
+  "max_uses": 1,
+  "reputation_discount": 0.05,
+  "wants": {
+    "count": 5,
+    "id": "minecraft:emerald"
+  },
+  "merchant_predicate": {
+    "type": "minecraft:int_value_check",
+    "test": 0,
+    "value": {
+      "type": "minecraft:storage",
+      "storage": "alembic:settings",
+      "path": "block_renewable"
+    }
+  }
+}
